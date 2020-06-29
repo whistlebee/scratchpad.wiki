@@ -1,1 +1,1 @@
-Welcome to the LearningJulia wiki!
+Welcome to the wiki!
