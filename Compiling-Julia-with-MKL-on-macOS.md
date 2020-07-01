@@ -38,3 +38,19 @@ Bypass this by making symlink from `$MKLROOT/lib/libmkl.rt` to `./usr/lib/julia`
 Packaging
 ---------
 Run the Makefile under `./contrib/mac/app`. To make it actually distributable, replace the symlink with a copy instead. Compiling with `MARCH=haswell` for my computers will help.
+
+Issues
+------
+
+You may encounter an issue with Distributions.jl with something like
+```
+[ Info: Precompiling Distributions [31c24e10-a181-5473-b8eb-7969acd0382f]
+ERROR: LoadError: LoadError: InitError: could not load library "/Users/hjkim/.julia/artifacts/7c9ef733699a1d86b8a6073ed08a4457e3e790f7/lib/libgfortran.5.dylib"
+dlopen(/Users/hjkim/.julia/artifacts/7c9ef733699a1d86b8a6073ed08a4457e3e790f7/lib/libgfortran.5.dylib, 1): Library not loaded: @rpath/libquadmath.0.dylib
+  Referenced from: /Users/hjkim/.julia/artifacts/7c9ef733699a1d86b8a6073ed08a4457e3e790f7/lib/libgfortran.5.dylib
+  Reason: image not found
+Stacktrace:
+...
+```
+I fixed it by symlinking from my system libgfortran. `/usr/local/Cellar/gcc/9.3.0_1/lib/gcc/9/libquadmath.dylib`
+```
